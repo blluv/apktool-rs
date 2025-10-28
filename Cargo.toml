@@ -1,0 +1,14 @@
+[package]
+name = "apktool"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[lib]
+name = "apktool"
+path = "src/lib.rs"
+
+[[bin]]
+name = "example"
+path = "example/main.rs"
