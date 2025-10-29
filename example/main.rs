@@ -1,6 +1,14 @@
+use std::fs::File;
+
 use apktool;
 
-fn main() {
+fn main() -> anyhow::Result<()> {
     println!("Hello, world!");
-    apktool::hello();
+
+    let file = File::open("input.zip")?;
+    let mut file2 = File::create("output.zip")?;
+
+    apktool::zipalign::dosomething(file, &mut file2)?;
+
+    Ok(())
 }
